@@ -1,0 +1,114 @@
+/* ==UserStyle==
+@name           ChatGPT Wide Centered - sickn33
+@namespace      https://github.com/sickn33/chatgpt-wide-centered
+@version        1.7.0
+@description    Wider centered ChatGPT layout, tighter line-height, OpenAI Sans
+@author         sickn33
+@license        MIT
+@preprocessor   default
+==/UserStyle== */
+
+@-moz-document domain("chatgpt.com") {
+  :root {
+    --nicco-chat-width: min(1000px, calc(100vw - 112px));
+    --nicco-chat-line-height: 1.38;
+    --nicco-chat-font: "OpenAI Sans", "OpenAI Sans Regular", ui-sans-serif,
+      -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  }
+
+  html, body,
+  main,
+  main .markdown,
+  main .markdown p,
+  main .markdown li,
+  main .markdown blockquote,
+  main [data-message-author-role],
+  main [data-message-author-role] p,
+  main [data-message-author-role] li,
+  main [data-message-author-role] .whitespace-pre-wrap,
+  main article,
+  main article p,
+  main article li,
+  form[data-type="unified-composer"],
+  form[data-type="unified-composer"] textarea,
+  form[data-type="unified-composer"] .ProseMirror,
+  #prompt-textarea {
+    font-family: var(--nicco-chat-font) !important;
+  }
+
+  main pre,
+  main code,
+  main kbd,
+  main samp,
+  main .katex,
+  main .katex * {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace !important;
+  }
+
+  main [class*="--thread-content-max-width"],
+  main [class*="max-w-(--thread-content-max-width)"] {
+    --thread-content-max-width: var(--nicco-chat-width) !important;
+    width: var(--nicco-chat-width) !important;
+    max-width: var(--nicco-chat-width) !important;
+  }
+
+  main [data-message-author-role],
+  main article,
+  main [data-message-author-role] > div,
+  main article > div,
+  main .markdown {
+    max-width: var(--nicco-chat-width) !important;
+  }
+
+  main .markdown,
+  main .markdown p,
+  main .markdown li,
+  main .markdown blockquote,
+  main [data-message-author-role] .whitespace-pre-wrap,
+  main [data-message-author-role] p,
+  main [data-message-author-role] li,
+  main article p,
+  main article li {
+    line-height: var(--nicco-chat-line-height) !important;
+  }
+
+  main .markdown p,
+  main [data-message-author-role] p,
+  main article p {
+    margin-top: .45em !important;
+    margin-bottom: .45em !important;
+  }
+
+  main .markdown li,
+  main [data-message-author-role] li,
+  main article li {
+    margin-top: .22em !important;
+    margin-bottom: .22em !important;
+  }
+
+  main pre {
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+
+  main div:has(> form[data-type="unified-composer"]) {
+    width: var(--nicco-chat-width) !important;
+    max-width: var(--nicco-chat-width) !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+    transform: none !important;
+  }
+
+  form[data-type="unified-composer"],
+  form[data-type="unified-composer"] [data-composer-surface="true"] {
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+
+  #prompt-textarea,
+  .ProseMirror,
+  .wcDTda_prosemirror-parent {
+    max-width: 100% !important;
+    line-height: var(--nicco-chat-line-height) !important;
+  }
+}
